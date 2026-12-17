@@ -35,3 +35,16 @@ ai-swe-harness/
 └── .github/
     └── pull_request_template.md
 ```
+
+## Frontend (Banco Verde)
+Página mínima em `frontend/index.html` (HTML + CSS + JS puro, sem build) que mostra o status dos serviços.
+
+1. Suba os serviços, cada um em um terminal:
+   ```
+   go run ./services/coletas     # :8081
+   go run ./services/pontuacao   # :8082
+   ```
+2. Abra `frontend/index.html` direto no navegador (duplo clique).
+3. Use o botão **Atualizar** para consultar de novo; serviços parados aparecem como "Fora do ar".
+
+Os serviços liberam CORS (`withCORS`) para que o navegador consiga chamar `/health`.
