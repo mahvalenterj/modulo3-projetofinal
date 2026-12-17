@@ -1,0 +1,51 @@
+services:
+  postgres-coletas:
+    image: postgres:16
+    container_name: banco-verde-postgres-coletas
+    environment:
+      POSTGRES_DB: coletas_db
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_coletas_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d coletas_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  postgres-pontuacao:
+    image: postgres:16
+    container_name: banco-verde-postgres-pontuacao
+    environment:
+      POSTGRES_DB: pontuacao_db
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_pontuacao_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d pontuacao_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: banco-verde-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  redis:
+    image: redis:7-alpine
+    container_name: banco-verde-redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres_coletas_data:
+  postgres_pontuacao_data:

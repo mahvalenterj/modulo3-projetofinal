@@ -1,0 +1,13 @@
+# Go
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+
+# Environment
+.env
+
+# IDE / OS
+.vscode/
+.DS_Store
